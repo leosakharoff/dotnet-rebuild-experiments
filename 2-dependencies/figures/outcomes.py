@@ -11,6 +11,10 @@ Two panels with one meaning per colour in both:
   orange  the builds differ
   greys   nothing to compare (did not build, no package, no recipe)
 Part 2a is counted at assembly level. Part 2b's six outcomes are folded into three; the publisher's build is left to the text.
+The segments carry no counts: each bar's label gives its n, and the thesis's table gives the rest.
+
+The text is Helvetica, the font of the thesis's draw.io figures. Run it where Helvetica is installed (macOS);
+elsewhere matplotlib falls back to Arial or DejaVu Sans and the figure no longer matches.
 """
 import csv, os, sys
 
@@ -72,14 +76,6 @@ def bars_2b():
     ]
 
 
-def count_label(ax, x, y, n, colour, share):
-    if n == 0:
-        return
-    dark = sum(int(colour[i:i + 2], 16) for i in (1, 3, 5)) < 3 * 140
-    size = 7 if share < 0.03 else 8  # a narrow segment still takes its one digit, a little smaller
-    ax.text(x, y, str(n), ha='center', va='center', fontsize=size, color='white' if dark else '#1a1a1a')
-
-
 def panel(ax, bars, outcomes, title):
     ys, labels = [], []
     y = 0
@@ -94,17 +90,16 @@ def panel(ax, bars, outcomes, title):
             share = n / len(values)
             ax.barh(y, share, left=left, height=0.68, color=colour, edgecolor='white', linewidth=1,
                     label=legend if not ys else None)
-            count_label(ax, left + share / 2, y, n, colour, share)
             left += share
         ys.append(y)
         labels.append(f'{name} (n = {len(values)})')
         y -= 1
     ax.set_yticks(ys, labels)
     ax.set_xlim(0, 1)
-    ax.set_xticks([])  # each bar is all of its packages; the counts are written on the segments
+    ax.set_xticks([])  # each bar is all of its packages
     for side in ('top', 'right', 'left', 'bottom'):
         ax.spines[side].set_visible(False)
-    ax.set_title(title, loc='left', fontsize=9, fontweight='bold', pad=6)
+    ax.set_title(title, loc='left', fontsize=9, pad=6)
     return ys
 
 
