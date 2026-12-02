@@ -13,8 +13,9 @@ Two panels with one meaning per colour in both:
 Part 2a is counted at assembly level. Part 2b's six outcomes are folded into three; the publisher's build is left to the text.
 The segments carry no counts: each bar's label gives its n, and the thesis's table gives the rest.
 
-The text is Helvetica, the font of the thesis's draw.io figures. Run it where Helvetica is installed (macOS);
-elsewhere matplotlib falls back to Arial or DejaVu Sans and the figure no longer matches.
+The text is Helvetica at 6.5 pt, the font and size of the thesis's draw.io figures. The PDF is as wide as the
+thesis's text (427 pt), so \\includegraphics[width=\\linewidth] keeps that size. Run it where Helvetica is installed
+(macOS); elsewhere matplotlib falls back to Arial or DejaVu Sans and the figure no longer matches.
 """
 import csv, os, sys
 
@@ -41,7 +42,7 @@ OUTCOMES_2B = (
 )
 
 plt.rcParams.update({
-    'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 9,
+    'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 6.5,
     'axes.linewidth': 0.6, 'axes.edgecolor': '#555555', 'xtick.major.width': 0.6, 'xtick.major.size': 3,
     'ytick.major.size': 0, 'legend.frameon': False, 'pdf.fonttype': 42, 'savefig.dpi': 300,
 })
@@ -99,12 +100,12 @@ def panel(ax, bars, outcomes, title):
     ax.set_xticks([])  # each bar is all of its packages
     for side in ('top', 'right', 'left', 'bottom'):
         ax.spines[side].set_visible(False)
-    ax.set_title(title, loc='left', fontsize=9, pad=6)
+    ax.set_title(title, loc='left', fontsize='medium', pad=6)
     return ys
 
 
 def main(thesis):
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(6.2, 3.9), gridspec_kw={'height_ratios': [3, 3], 'hspace': 0.75})
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(6.33, 2.7), gridspec_kw={'height_ratios': [3, 3], 'hspace': 0.75})
     panel(top, bars_2a(), OUTCOMES_2A, 'Part 2a: determinism under variation (assemblies)')
     panel(bottom, bars_2b(), OUTCOMES_2B, 'Part 2b: rebuilding the published assembly')
     top.legend(loc='upper left', bbox_to_anchor=(0, -0.02), ncol=4, handlelength=1, handleheight=1, columnspacing=1.0)
