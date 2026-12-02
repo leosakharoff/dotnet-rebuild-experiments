@@ -1,0 +1,72 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=3cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Contributions},
+  pdfauthor={Leo William Engholm Sakharov and Peter Juul Møller}
+}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\section*{Contributions}
+
+This thesis makes three contributions.
+
+\begin{enumerate}[leftmargin=*,itemsep=1em]
+  \item \textbf{A reproducible release of an industrial product.}
+  We made WS.PEMS's release reproducible and document the changes required.
+  A build record and rebuild script capture the inputs and instructions needed to recreate the release.
+  The findings support practical recommendations for .NET developers and identify defects and missing defaults for tool maintainers to address.
+
+  \item \textbf{Evidence on the reproducibility of WS.PEMS's NuGet dependencies.}
+  We show where packages that build deterministically still cannot be reproduced from the available release information.
+  The findings identify build information and release steps that a verifier needs.
+
+  \item \textbf{Public tools and data for investigating reproducible builds.}
+  We publish the experiment scripts, results and selected fixes so others can inspect the evidence and adapt the tools to their own projects.
+  The artefacts include an interactive dependency graph.
+\end{enumerate}
+
+
+% Peter's original Contributions, retained for reference.
+% \section{Contributions}
+% \label{sec:contributions}
+%
+% This thesis makes five contributions.
+%
+% \begin{enumerate}
+%     \item \textbf{A reproducible release of an industrial product.} We found
+%     35 causes across six build stages and fixed each one (\cref{ch:rq1}).
+%
+%     \item \textbf{A guide to reproducible .NET builds}, based on our findings
+%     (\cref{TODO}). It ends with what a build record must contain, and a
+%     generic script that writes one is in our repository
+%     \parencite{rebuild-experiments}.
+%
+%     \item \textbf{A measurement of NuGet's reproducibility.} Of the 341
+%     packages WS.PEMS ships, we tested 224: 46\% (102) built identically
+%     twice, and only 10\% (22) could be rebuilt from what their releases record
+%     (\cref{ch:rq2}).
+%
+%     \item \textbf{Findings for the maintainers of .NET}: defects and
+%     missing defaults in the SDK, the compiler and NuGet (\cref{TODO}).
+%
+%     \item \textbf{Tools and data for similar studies}
+%     \parencite{rebuild-experiments}: all 96 findings by build stage
+%     (\cref{app:rq1-findings}), the scripts and comparison tools, two generic
+%     examples of our fixes, and an interactive graph of the 341 packages.
+%     The source code of WS.PEMS is not included.
+% \end{enumerate}
+%
+% \clearpage
+
+\end{document}
