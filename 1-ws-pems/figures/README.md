@@ -4,6 +4,10 @@ The figures are drawn in draw.io. Edit the `.drawio` file and export the
 `.drawio.png` at scale 2 (`draw.io -x -f png -s 2 -b 10`). The step numbers in
 each figure are the numbers in the tables below.
 
+`build-publish-pack-thesis.drawio` is figure 1 as the thesis prints it: no
+reference to figure 2, and font sizes chosen so the text is 6.5 pt at the
+thesis's text width, as in its other figures.
+
 The finding ids (E, W, R) refer to the [findings table](https://github.com/peterjuulm/Speciale2026/blob/main/notes/findings-table.md) in Speciale2026.
 The commits are on the WS.Phoenix branch `thesis/reproducible-builds`.
 

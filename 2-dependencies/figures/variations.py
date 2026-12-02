@@ -9,6 +9,10 @@ Two panels, the package file and the assemblies (package entries give the same c
 every run), three rows: build path, clock, and the other six variations, whose counts are the same for
 all six. Bars count the packages of the 127 that built whose two builds differ, in each condition.
 Orange as in the outcome figure: orange means the builds differ (darker = configured).
+
+The text is Helvetica at 6.5 pt and the counts at 6 pt, as in the thesis's draw.io figures. The PDF is as wide
+as the thesis's text (426 pt), so \\includegraphics[width=\\linewidth] keeps those sizes. Run it where Helvetica
+is installed (macOS); elsewhere matplotlib falls back to Arial or DejaVu Sans and the figure no longer matches.
 """
 import csv, os, sys
 
@@ -24,7 +28,7 @@ MODES = (('default', 'Default', '#f6c08f'), ('configured', 'Configured', '#d9661
 PANELS = (('b1', 'Package file'), ('b3', 'Assemblies'))
 
 plt.rcParams.update({
-    'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 9,
+    'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 6.5,
     'axes.linewidth': 0.6, 'axes.edgecolor': '#555555', 'xtick.major.width': 0.6, 'xtick.major.size': 3,
     'ytick.major.size': 0, 'legend.frameon': False, 'pdf.fonttype': 42, 'savefig.dpi': 300,
 })
@@ -42,23 +46,23 @@ def main(thesis):
         assert len(counts) == 1, (level, mode, counts)  # the six really do agree
         return counts.pop()
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.3), sharey=True, gridspec_kw={'wspace': 0.12})
+    fig, axes = plt.subplots(1, 2, figsize=(6.25, 1.8), sharey=True, gridspec_kw={'wspace': 0.12})
     for ax, (level, title) in zip(axes, PANELS):
         for y, (axis, _) in enumerate(reversed(ROWS)):
             for i, (mode, label, colour) in enumerate(MODES):
                 n = count(level, axis, mode)
                 bar = y + (0.19 if i == 0 else -0.19)
                 ax.barh(bar, n, height=0.36, color=colour, label=label if y == 0 and ax is axes[0] else None)
-                ax.text(n + 2, bar, str(n), va='center', ha='left', fontsize=8, color='#1a1a1a')
+                ax.text(n + 2, bar, str(n), va='center', ha='left', fontsize=6, color='#1a1a1a')
         ax.set_xlim(0, total + 14)
         ax.set_xticks([0, 25, 50, 75, 100, total])
-        ax.set_title(title, fontsize=9, fontweight='bold', loc='left')
+        ax.set_title(title, fontsize='medium', loc='left')
         ax.grid(axis='x', color='#e6e6e6', linewidth=0.5)
         ax.set_axisbelow(True)
         for side in ('top', 'right', 'left'):
             ax.spines[side].set_visible(False)
     axes[0].set_yticks(range(len(ROWS)), [label for _, label in reversed(ROWS)])
-    fig.supxlabel(f'Packages whose two builds differ (of the {total} that built)', fontsize=9, y=-0.06)
+    fig.supxlabel(f'Packages whose two builds differ (of the {total} that built)', fontsize='medium', y=-0.06)
     axes[0].legend(loc='upper left', bbox_to_anchor=(0, -0.24), ncol=2, handlelength=1, handleheight=1)
     os.makedirs(FIGURES, exist_ok=True)
     fig.savefig(os.path.join(FIGURES, 'variations.pdf'), bbox_inches='tight')
