@@ -54,4 +54,4 @@ Keep these findings because they record what was corrected, tested, or learned a
 
 In RQ1, record one row per finding. In RQ2, record one row per cause type, with counts of affected packages and repositories. Report the two sets of counts side by side, never added together, following Bajaj’s practice of reporting issues and packages separately.
 
-Claude proposes codes for every finding. Peter independently codes about 20 entries drawn from RQ1, 2a, and 2b, including borderline cases, before seeing Claude’s codes. Report how often the codes agreed, where they differed, and that the sample was Peter’s independent check of AI coding.
+Claude proposes codes for every finding. We review the proposals together as the work goes on and change the ones we disagree with. No finding is coded independently, so there is no agreement rate to report.
